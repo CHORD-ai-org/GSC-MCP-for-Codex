@@ -1,0 +1,23 @@
+{
+  "name": "gsc-mcp-codex",
+  "version": "0.3.0",
+  "description": "GSC MCP server plugin for Codex — stdio JSON-RPC adapter over the GSC v1 frozen contract",
+  "type": "module",
+  "bin": {
+    "gsc-mcp-codex": "src/index.ts"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "test": "vitest run",
+    "check": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
