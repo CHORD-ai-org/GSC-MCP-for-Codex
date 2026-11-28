@@ -12,7 +12,8 @@ export GSC_API_TOKEN="<your PAT>"
 export GSC_API_URL="http://127.0.0.1:8788"
 
 # 2. Register with Codex:
-codex mcp add gsc -- node "<this-repo>/src/index.ts"
+git clone https://github.com/CHORD-ai-org/GSC-MCP-for-Codex.git
+codex mcp add gsc -- node "$(pwd)/GSC-MCP-for-Codex/src/index.ts"
 
 # 3. Restart Codex, open /mcp, and ask it: "look at my GSC"
 ```
@@ -25,7 +26,7 @@ codex mcp add gsc -- node "<this-repo>/src/index.ts"
 ```toml
 [mcp_servers.gsc]
 command = "node"
-args = ["<absolute-path-to-this-repo>/src/index.ts"]
+args = ["<absolute-path-to-cloned-repo>/src/index.ts"]
 env_vars = ["GSC_API_URL", "GSC_API_TOKEN"]   # forwarded from shell; keys never written to disk
 startup_timeout_sec = 20
 ```
@@ -74,7 +75,8 @@ export GSC_API_URL="http://127.0.0.1:8788"
 方式 A（CLI 一条命令）：
 
 ```bash
-codex mcp add gsc -- node "<本仓>/src/index.ts"
+git clone https://github.com/CHORD-ai-org/GSC-MCP-for-Codex.git
+codex mcp add gsc -- node "$(pwd)/GSC-MCP-for-Codex/src/index.ts"
 ```
 
 方式 B（`~/.codex/config.toml`）：见上方折叠块。`node scripts/setup-codex.mjs` 可打印片段（只打印不写盘）。

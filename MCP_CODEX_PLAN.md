@@ -1,6 +1,6 @@
 # MCP_CODEX_PLAN.md — Codex GSC Plugin 独立仓：代码迁移与复用规划
 
-Status: `DECIDED` — 2026-11-28（开始分阶段执行：MC-1/MC-2/MC-3 已落，MC-4 真机注册待配合，MC-5 版本形态=git 依赖（待 push））。目标仓：`D:\github projects\GSC MCP for Codex`。
+Status: `DECIDED` — 2026-11-28（MC-1~5 全落；MC-4 模型驱动一环待 codex login，其余全链实证）。目标仓：`D:\github projects\GSC MCP for Codex`。
 定位：**codex 宿主的 GSC 接入插件**（stdio MCP server 单包，npx 可跑）；
 数据契约=GSC 侧 `AGENT_ACCESS_DESIGN` 的 v1 冻结面（foragents.md §3.5）。
 
@@ -61,8 +61,8 @@ GSC MCP for Codex/
 | MC-1 | 立仓骨架+tools/index 整搬+两测试搬 | ✅（新仓 11/11，tsc=0） |
 | MC-2 | GSC 侧接回：同步脚本（mcp:sync/--check 防漂移）——单源=新仓，GSC vendored 拷贝 | ✅（check 全一致；GSC 全量绿） |
 | MC-3 | codex 特化：README 三步+setup 脚本（只打印）+config 片段核对 | ✅（格式已核对 codex 2026 文档：mcp_servers/env_vars/密钥不落盘） |
-| MC-4 | 真机注册验证（验证协议全链） | 记录进档（需配合真机） |
-| MC-5 | 版本发布形态（git 依赖 or npm）+CHANGELOG+契约版本=v1 对齐 | 可分发 |
+| MC-4 | 真机注册验证（验证协议全链） | 🟡 注册✓（codex mcp add/get，enabled+stdio+env 脱敏可见）+协议真链✓（真子进程×真 API：search 命中/propose 出提案/accept 落库）；**模型驱动 round-trip 待 codex login**（本机 Not logged in） |
+| MC-5 | 版本发布形态（git 依赖 or npm）+CHANGELOG+契约版本=v1 对齐 | ✅（git URL 分发=CHORD-ai-org/GSC-MCP-for-Codex；README 真 URL；CHANGELOG 记录；npm 发布后置） |
 
 ## 5. 任务卡（七项）
 
